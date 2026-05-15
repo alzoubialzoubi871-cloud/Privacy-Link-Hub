@@ -165,7 +165,7 @@ export default function Home() {
               زين KW
             </h1>
             <p className="text-gray-300 text-sm font-medium leading-relaxed max-w-xs mx-auto">
-              مرحباً بك في صفحتي الرسمية — اتواصل معي عبر المنصات التالية
+              مرحباً بك  — اخر العروض الحصرية
             </p>
             <div className="flex items-center justify-center gap-1.5 mt-1">
               <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span>
