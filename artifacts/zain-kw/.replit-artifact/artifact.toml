@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Zain KW - Bio Links"
+version = "1.0.0"
+id = "artifacts/zain-kw"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18267
+
+[services.development]
+run = "pnpm --filter @workspace/zain-kw run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/zain-kw", "run", "build" ]
+publicDir = "artifacts/zain-kw/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18267"
+BASE_PATH = "/"
