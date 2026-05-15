@@ -218,7 +218,7 @@
 
 .gradient-bg,
 .zain-bg {
-  background: linear-gradient(180deg, #a8d549 0%, #87c84a 25%, #4ab89a 60%, #1fa08d 100%);
+  background: linear-gradient(180deg, #050a14 0%, #0a1a1f 40%, #0e1f24 70%, #050a10 100%);
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -232,7 +232,7 @@
   left: -20%;
   width: 70%;
   height: 70%;
-  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(168, 213, 73, 0.18) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -244,7 +244,7 @@
   right: -20%;
   width: 70%;
   height: 70%;
-  background: radial-gradient(ellipse, rgba(31, 160, 141, 0.4) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(31, 160, 141, 0.22) 0%, transparent 70%);
   pointer-events: none;
 }
 
