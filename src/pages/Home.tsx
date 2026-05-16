@@ -143,7 +143,7 @@ export default function Home() {
 
           {/* Name & Bio */}
           <div className="text-center space-y-3 anim-in" style={{ animationDelay: "0.18s" }}>
-            <h1 className="text-4xl sm:text-5xl font-black text-white drop-shadow tracking-wide inline-flex items-center justify-center gap-3">
+            <h1 className="title-anim text-4xl sm:text-5xl font-black text-white drop-shadow tracking-wide inline-flex items-center justify-center gap-3">
               <span>زين <span className="font-extrabold">KW</span></span>
               <span
                 className="inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 shadow-lg verified-pulse"

@@ -518,3 +518,46 @@
 .verified-pulse {
   animation: verified-shine 2.6s ease-in-out infinite;
 }
+
+@keyframes title-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.25),
+      0 2px 6px rgba(0, 0, 0, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow:
+      0 0 18px rgba(34, 211, 238, 0.55),
+      0 0 32px rgba(34, 211, 238, 0.30),
+      0 2px 6px rgba(0, 0, 0, 0.45);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes title-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.title-anim {
+  animation: title-glow 3.6s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, text-shadow;
+}
+
+.title-anim > span:first-child {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #a5f3fc 25%,
+    #ffffff 50%,
+    #a5f3fc 75%,
+    #ffffff 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: title-shimmer 4s linear infinite;
+}
