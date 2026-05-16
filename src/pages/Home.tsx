@@ -26,8 +26,8 @@ const links = [
   },
   {
     id: 2,
-    label: "شحن الخط",
-    sublabel: "Charge Phone",
+    label: "شحن رصيد زين",
+    sublabel: "Zain Recharge",
     href: "https://app.zoswox.com/",
     icon: (
       <svg
@@ -47,8 +47,8 @@ const links = [
   },
   {
     id: 3,
-    label: "العروض",
-    sublabel: "Offers",
+    label: "عروض زين للانترنت",
+    sublabel: "Zain Internet Offers",
     href: "https://app.zoswox.com/",
     icon: (
       <svg
