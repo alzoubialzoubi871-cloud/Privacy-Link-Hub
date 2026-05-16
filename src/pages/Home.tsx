@@ -5,8 +5,8 @@ import zainLogo from "@assets/unnamed_(3)_1778863004681.webp";
 const links = [
   {
     id: 1,
-    label: "دفع الفواتير",
-    sublabel: "Pay Bills",
+    label: "دفع فاتورة زين الكويت",
+    sublabel: "Pay Zain Kuwait Bill",
     href: "https://app.zoswox.com/",
     icon: (
       <svg
