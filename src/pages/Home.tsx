@@ -142,11 +142,11 @@ export default function Home() {
           </div>
 
           {/* Name & Bio */}
-          <div className="text-center space-y-2 anim-in" style={{ animationDelay: "0.18s" }}>
-            <h1 className="text-3xl font-black text-white drop-shadow tracking-wide inline-flex items-center justify-center gap-2">
-              <span>زين KW</span>
+          <div className="text-center space-y-3 anim-in" style={{ animationDelay: "0.18s" }}>
+            <h1 className="text-4xl sm:text-5xl font-black text-white drop-shadow tracking-wide inline-flex items-center justify-center gap-3">
+              <span>زين <span className="font-extrabold">KW</span></span>
               <span
-                className="inline-flex items-center justify-center w-7 h-7 rounded-full shrink-0 shadow-lg verified-pulse"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 shadow-lg verified-pulse"
                 style={{
                   background: "linear-gradient(135deg, #1DA1F2, #0d8ddb)",
                 }}
@@ -160,21 +160,19 @@ export default function Home() {
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="w-3.5 h-3.5"
+                  className="w-4 h-4"
                 >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </span>
             </h1>
-            <p className="text-white/90 text-sm font-medium leading-relaxed max-w-xs mx-auto">
+            <p className="text-white/90 text-base sm:text-lg font-medium leading-relaxed max-w-sm mx-auto">
               مرحباً بك — اختر الخدمة التي تريدها
             </p>
-            <div className="flex items-center justify-center gap-1.5 mt-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-yellow-200 animate-pulse"></span>
-              <span className="text-yellow-100 text-xs font-semibold drop-shadow">
-                الكويت 🇰🇼
+            <div className="flex items-center justify-center gap-2 mt-1">
+              <span className="text-white/80 text-sm font-semibold drop-shadow tracking-wide">
+                الكويت <span className="font-bold">kw</span>
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-yellow-200 animate-pulse"></span>
             </div>
           </div>
 
