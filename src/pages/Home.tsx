@@ -116,7 +116,7 @@ export default function Home() {
             <img
               src={zainLogo}
               alt="Zain KW Logo"
-              className="w-28 h-28 rounded-3xl shadow-2xl object-cover"
+              className="w-28 h-28 rounded-3xl shadow-2xl object-cover logo-img"
               draggable={false}
             />
           </div>

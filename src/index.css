@@ -218,7 +218,7 @@
 
 .gradient-bg,
 .zain-bg {
-  background: linear-gradient(180deg, #050a14 0%, #0a1a1f 40%, #0e1f24 70%, #050a10 100%);
+  background: linear-gradient(180deg, #0c0414 0%, #1a0a24 40%, #1f0e2e 70%, #0a0410 100%);
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -232,7 +232,7 @@
   left: -20%;
   width: 70%;
   height: 70%;
-  background: radial-gradient(ellipse, rgba(168, 213, 73, 0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(168, 73, 213, 0.20) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -244,16 +244,20 @@
   right: -20%;
   width: 70%;
   height: 70%;
-  background: radial-gradient(ellipse, rgba(31, 160, 141, 0.22) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(110, 37, 133, 0.28) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .logo-card {
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 8px 24px rgba(110, 37, 133, 0.35));
+}
+
+.logo-img {
+  filter: hue-rotate(160deg) saturate(1.1);
 }
 
 .cookie-banner {
-  background: rgba(15, 90, 80, 0.95) !important;
+  background: rgba(60, 20, 80, 0.95) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
