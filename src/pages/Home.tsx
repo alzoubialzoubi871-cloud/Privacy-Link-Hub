@@ -115,10 +115,24 @@ export default function Home() {
 
   return (
     <div className="zain-bg" dir="rtl">
+      {/* Floating decorative orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden>
+        <span className="orb orb-1" />
+        <span className="orb orb-2" />
+        <span className="orb orb-3" />
+        <span className="orb orb-4" />
+        <span className="star" style={{ top: "12%", left: "18%", animationDelay: "0s" }} />
+        <span className="star" style={{ top: "22%", right: "14%", animationDelay: "1.2s" }} />
+        <span className="star" style={{ top: "60%", left: "8%", animationDelay: "2.4s" }} />
+        <span className="star" style={{ top: "78%", right: "22%", animationDelay: "0.6s" }} />
+        <span className="star" style={{ top: "45%", left: "75%", animationDelay: "1.8s" }} />
+        <span className="star" style={{ top: "30%", left: "50%", animationDelay: "3s" }} />
+      </div>
+
       <div className="relative z-10 min-h-screen flex flex-col items-center py-12 px-4">
         <div className="w-full max-w-md mx-auto flex flex-col items-center gap-6 flex-1">
           {/* Logo */}
-          <div className="mt-4 logo-card">
+          <div className="mt-4 logo-card anim-in logo-float" style={{ animationDelay: "0.05s" }}>
             <img
               src={zainLogo}
               alt="Zain KW Logo"
@@ -128,11 +142,11 @@ export default function Home() {
           </div>
 
           {/* Name & Bio */}
-          <div className="text-center space-y-2">
+          <div className="text-center space-y-2 anim-in" style={{ animationDelay: "0.18s" }}>
             <h1 className="text-3xl font-black text-white drop-shadow tracking-wide inline-flex items-center justify-center gap-2">
               <span>زين KW</span>
               <span
-                className="inline-flex items-center justify-center w-7 h-7 rounded-full shrink-0 shadow-lg"
+                className="inline-flex items-center justify-center w-7 h-7 rounded-full shrink-0 shadow-lg verified-pulse"
                 style={{
                   background: "linear-gradient(135deg, #1DA1F2, #0d8ddb)",
                 }}
@@ -165,7 +179,7 @@ export default function Home() {
           </div>
 
           {/* Divider */}
-          <div className="w-full flex items-center gap-3">
+          <div className="w-full flex items-center gap-3 anim-in" style={{ animationDelay: "0.3s" }}>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent to-white/40"></div>
             <span className="text-white/90 text-xs font-semibold">الخدمات</span>
             <div className="flex-1 h-px bg-gradient-to-l from-transparent to-white/40"></div>
@@ -173,14 +187,17 @@ export default function Home() {
 
           {/* Links */}
           <div className="w-full space-y-4">
-            {links.map((link) => (
+            {links.map((link, i) => (
               <a
                 key={link.id}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-btn relative flex items-center gap-4 w-full ps-3 pe-5 py-3.5 rounded-2xl border border-white/10 backdrop-blur-md hover:border-white/25 group overflow-hidden"
-                style={{ ["--accent-glow" as never]: link.glow }}
+                className="link-btn anim-in relative flex items-center gap-4 w-full ps-3 pe-5 py-3.5 rounded-2xl border border-white/10 backdrop-blur-md hover:border-white/25 group overflow-hidden"
+                style={{
+                  ["--accent-glow" as never]: link.glow,
+                  animationDelay: `${0.4 + i * 0.12}s`,
+                }}
               >
                 {/* Side accent strip */}
                 <span
@@ -194,9 +211,14 @@ export default function Home() {
                   className="icon-tile relative w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-white shadow-lg"
                   style={{
                     background: link.gradient,
-                    boxShadow: `0 8px 22px ${link.glow}, inset 0 1px 0 rgba(255,255,255,0.35)`,
+                    ["--tile-glow" as never]: link.glow,
                   }}
                 >
+                  <span
+                    aria-hidden
+                    className="icon-ring"
+                    style={{ color: link.glow, animationDelay: `${i * 0.6}s` }}
+                  />
                   <span
                     aria-hidden
                     className="absolute inset-0 rounded-2xl opacity-60 pointer-events-none"
@@ -237,7 +259,7 @@ export default function Home() {
           </div>
 
           {/* Footer */}
-          <div className="mt-auto pt-8 w-full text-center space-y-3">
+          <div className="mt-auto pt-8 w-full text-center space-y-3 anim-in" style={{ animationDelay: "0.85s" }}>
             <div className="w-full h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
             <div className="flex items-center justify-center gap-4 flex-wrap">
               <Link

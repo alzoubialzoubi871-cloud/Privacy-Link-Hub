@@ -371,3 +371,127 @@
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(245, 208, 96, 0.2);
 }
+
+/* ============ Magical animations ============ */
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(8px, -10px); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes orb-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.55; }
+  50%  { transform: translate(40px, -30px) scale(1.15); opacity: 0.8; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(280%) skewX(-18deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 8px 22px var(--tile-glow, rgba(255,255,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.35); }
+  50%      { box-shadow: 0 10px 32px var(--tile-glow, rgba(255,255,255,0.55)), inset 0 1px 0 rgba(255,255,255,0.4); }
+}
+
+@keyframes ring-pulse {
+  0%   { transform: scale(0.85); opacity: 0.55; }
+  100% { transform: scale(1.6);  opacity: 0; }
+}
+
+@keyframes verified-shine {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.55), 0 6px 16px rgba(29, 161, 242, 0.35); }
+  50%      { box-shadow: 0 0 0 8px rgba(29, 161, 242, 0), 0 6px 18px rgba(29, 161, 242, 0.5); }
+}
+
+/* Floating decorative orbs in the background */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: orb-drift 14s ease-in-out infinite;
+}
+
+.orb-1 { width: 320px; height: 320px; top: -60px;  right: -80px;  background: radial-gradient(circle, rgba(34, 211, 238, 0.55), transparent 70%); animation-duration: 16s; }
+.orb-2 { width: 280px; height: 280px; bottom: 10%; left: -90px;   background: radial-gradient(circle, rgba(52, 211, 153, 0.45), transparent 70%); animation-duration: 19s; animation-delay: -3s; }
+.orb-3 { width: 240px; height: 240px; top: 35%;    left: 40%;     background: radial-gradient(circle, rgba(251, 191, 36, 0.30), transparent 70%); animation-duration: 22s; animation-delay: -7s; }
+.orb-4 { width: 200px; height: 200px; bottom: -40px; right: 20%;  background: radial-gradient(circle, rgba(125, 211, 252, 0.40), transparent 70%); animation-duration: 17s; animation-delay: -5s; }
+
+/* Twinkling stars */
+.star {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 0 6px 1px rgba(255,255,255,0.8);
+  opacity: 0.6;
+  animation: float-slow 6s ease-in-out infinite, fade-up 0.8s ease-out both;
+  pointer-events: none;
+}
+
+/* Entrance animations (staggered via inline style delays) */
+.anim-in {
+  opacity: 0;
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Logo gentle float */
+.logo-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+/* Icon tile pulse glow */
+.icon-tile {
+  animation: pulse-glow 3.6s ease-in-out infinite;
+}
+
+/* Pulsing ring behind icon tile */
+.icon-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 1.25rem;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: ring-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Shimmer sweep on link buttons */
+.link-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.link-btn:hover::after {
+  animation: shimmer-sweep 1.1s ease-out;
+}
+
+/* Verified badge soft pulse */
+.verified-pulse {
+  animation: verified-shine 2.6s ease-in-out infinite;
+}
