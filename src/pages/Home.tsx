@@ -173,25 +173,25 @@ export default function Home() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-btn flex items-center gap-4 w-full px-5 py-4 rounded-2xl border border-white/30 bg-white/15 backdrop-blur-md hover:bg-white hover:border-white group"
+                className="link-btn flex items-center gap-4 w-full px-5 py-4 rounded-2xl border border-white/10 backdrop-blur-md hover:border-white/30 group"
               >
                 {/* Icon */}
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-white text-teal-600 group-hover:text-lime-600 shadow-lg transition-colors">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-white/95 text-purple-700 group-hover:text-purple-800 shadow-md transition-colors">
                   {link.icon}
                 </div>
 
                 {/* Labels */}
                 <div className="flex-1 text-right">
-                  <p className="text-white group-hover:text-teal-700 font-bold text-base leading-tight transition-colors">
+                  <p className="text-white font-bold text-base leading-tight transition-colors">
                     {link.label}
                   </p>
-                  <p className="text-white/80 group-hover:text-teal-500 text-xs mt-0.5 font-medium transition-colors">
+                  <p className="text-white/70 text-xs mt-0.5 font-medium transition-colors">
                     {link.sublabel}
                   </p>
                 </div>
 
                 {/* Arrow */}
-                <div className="shrink-0 w-7 h-7 rounded-full bg-white/20 group-hover:bg-teal-100 flex items-center justify-center transition-colors">
+                <div className="shrink-0 w-7 h-7 rounded-full bg-white/10 group-hover:bg-white/25 flex items-center justify-center transition-colors">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -199,7 +199,7 @@ export default function Home() {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="w-3.5 h-3.5 text-white group-hover:text-teal-700 transition-colors rotate-180"
+                    className="w-3.5 h-3.5 text-white/90 transition-colors rotate-180"
                   >
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
