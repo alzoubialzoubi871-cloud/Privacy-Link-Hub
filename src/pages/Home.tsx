@@ -143,6 +143,29 @@ export default function Home() {
 
           {/* Name & Bio */}
           <div className="text-center space-y-3 anim-in" style={{ animationDelay: "0.18s" }}>
+            <h1 className="text-4xl sm:text-5xl font-black text-white drop-shadow tracking-wide inline-flex items-center justify-center gap-3">
+              <span>زين <span className="font-extrabold">KW</span></span>
+              <span
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 shadow-lg verified-pulse"
+                style={{
+                  background: "linear-gradient(135deg, #1DA1F2, #0d8ddb)",
+                }}
+                title="حساب موثّق"
+                aria-label="حساب موثّق"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-4 h-4"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+            </h1>
             <p className="text-white/90 text-base sm:text-lg font-medium leading-relaxed max-w-sm mx-auto">
               مرحباً بك — اختر الخدمة التي تريدها
             </p>
