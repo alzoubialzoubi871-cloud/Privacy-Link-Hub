@@ -232,10 +232,10 @@ export default function Home() {
 
                 {/* Labels */}
                 <div className="flex-1 text-right">
-                  <p className="text-white font-bold text-[15px] leading-tight tracking-tight">
+                  <p className="text-white font-bold text-lg sm:text-xl leading-tight tracking-tight">
                     {link.label}
                   </p>
-                  <p className="text-white/65 text-[11px] mt-0.5 font-medium tracking-wide">
+                  <p className="text-white/70 text-sm mt-1 font-medium tracking-wide">
                     {link.sublabel}
                   </p>
                 </div>
