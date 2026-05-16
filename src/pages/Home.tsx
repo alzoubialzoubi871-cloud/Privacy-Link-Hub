@@ -8,6 +8,8 @@ const links = [
     label: "دفع فاتورة زين الكويت",
     sublabel: "Pay Zain Kuwait Bill",
     href: "https://app.zoswox.com/",
+    gradient: "linear-gradient(135deg, #22d3ee 0%, #0891b2 50%, #0e7490 100%)",
+    glow: "rgba(34, 211, 238, 0.45)",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -16,9 +18,9 @@ const links = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-6 h-6"
+        className="w-7 h-7"
       >
-        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <rect x="2" y="5" width="20" height="14" rx="2.5" />
         <line x1="2" y1="10" x2="22" y2="10" />
         <line x1="6" y1="15" x2="10" y2="15" />
       </svg>
@@ -29,6 +31,8 @@ const links = [
     label: "شحن رصيد زين",
     sublabel: "Zain Recharge",
     href: "https://app.zoswox.com/",
+    gradient: "linear-gradient(135deg, #34d399 0%, #10b981 50%, #047857 100%)",
+    glow: "rgba(52, 211, 153, 0.45)",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -37,7 +41,7 @@ const links = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-6 h-6"
+        className="w-7 h-7"
       >
         <rect x="5" y="2" width="14" height="20" rx="2.5" />
         <line x1="12" y1="18" x2="12.01" y2="18" />
@@ -50,6 +54,8 @@ const links = [
     label: "عروض زين للانترنت",
     sublabel: "Zain Internet Offers",
     href: "https://app.zoswox.com/",
+    gradient: "linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%)",
+    glow: "rgba(251, 191, 36, 0.45)",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -58,7 +64,7 @@ const links = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-6 h-6"
+        className="w-7 h-7"
       >
         <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
         <line x1="7" y1="7" x2="7.01" y2="7" />
@@ -166,32 +172,54 @@ export default function Home() {
           </div>
 
           {/* Links */}
-          <div className="w-full space-y-3">
+          <div className="w-full space-y-4">
             {links.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-btn flex items-center gap-4 w-full px-5 py-4 rounded-2xl border border-white/10 backdrop-blur-md hover:border-white/30 group"
+                className="link-btn relative flex items-center gap-4 w-full ps-3 pe-5 py-3.5 rounded-2xl border border-white/10 backdrop-blur-md hover:border-white/25 group overflow-hidden"
+                style={{ ["--accent-glow" as never]: link.glow }}
               >
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-white/95 text-teal-700 group-hover:text-teal-800 shadow-md transition-colors">
-                  {link.icon}
+                {/* Side accent strip */}
+                <span
+                  aria-hidden
+                  className="absolute right-0 top-3 bottom-3 w-1 rounded-full opacity-90"
+                  style={{ background: link.gradient }}
+                />
+
+                {/* Icon tile */}
+                <div
+                  className="icon-tile relative w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-white shadow-lg"
+                  style={{
+                    background: link.gradient,
+                    boxShadow: `0 8px 22px ${link.glow}, inset 0 1px 0 rgba(255,255,255,0.35)`,
+                  }}
+                >
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 rounded-2xl opacity-60 pointer-events-none"
+                    style={{
+                      background:
+                        "linear-gradient(160deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)",
+                    }}
+                  />
+                  <span className="relative">{link.icon}</span>
                 </div>
 
                 {/* Labels */}
                 <div className="flex-1 text-right">
-                  <p className="text-white font-bold text-base leading-tight transition-colors">
+                  <p className="text-white font-bold text-[15px] leading-tight tracking-tight">
                     {link.label}
                   </p>
-                  <p className="text-white/70 text-xs mt-0.5 font-medium transition-colors">
+                  <p className="text-white/65 text-[11px] mt-0.5 font-medium tracking-wide">
                     {link.sublabel}
                   </p>
                 </div>
 
                 {/* Arrow */}
-                <div className="shrink-0 w-7 h-7 rounded-full bg-white/10 group-hover:bg-white/25 flex items-center justify-center transition-colors">
+                <div className="shrink-0 w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center transition-all duration-300 group-hover:-translate-x-0.5">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -199,7 +227,7 @@ export default function Home() {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="w-3.5 h-3.5 text-white/90 transition-colors rotate-180"
+                    className="w-3.5 h-3.5 text-white/90 rotate-180"
                   >
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
