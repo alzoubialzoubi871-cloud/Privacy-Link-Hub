@@ -176,7 +176,7 @@ export default function Home() {
                 className="link-btn flex items-center gap-4 w-full px-5 py-4 rounded-2xl border border-white/10 backdrop-blur-md hover:border-white/30 group"
               >
                 {/* Icon */}
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-white/95 text-purple-700 group-hover:text-purple-800 shadow-md transition-colors">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-white/95 text-teal-700 group-hover:text-teal-800 shadow-md transition-colors">
                   {link.icon}
                 </div>
 
