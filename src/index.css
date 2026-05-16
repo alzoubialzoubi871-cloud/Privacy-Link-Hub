@@ -241,7 +241,21 @@
 
 .gradient-bg,
 .zain-bg {
-  background: linear-gradient(180deg, #0c0414 0%, #1a0a24 40%, #1f0e2e 70%, #0a0410 100%);
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(168, 85, 247, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 70% at 80% 90%, rgba(110, 37, 133, 0.30) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 50%, rgba(76, 29, 149, 0.18) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #0a0414 0%,
+      #11071c 18%,
+      #170a22 36%,
+      #1c0c28 54%,
+      #190a25 72%,
+      #11071c 88%,
+      #0a0414 100%
+    );
+  background-attachment: fixed;
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -251,24 +265,12 @@
 .zain-bg::before {
   content: '';
   position: fixed;
-  top: -40%;
-  left: -20%;
-  width: 70%;
-  height: 70%;
-  background: radial-gradient(ellipse, rgba(168, 73, 213, 0.20) 0%, transparent 70%);
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(110, 37, 133, 0.12) 0%, transparent 55%);
   pointer-events: none;
-}
-
-.gradient-bg::after,
-.zain-bg::after {
-  content: '';
-  position: fixed;
-  bottom: -30%;
-  right: -20%;
-  width: 70%;
-  height: 70%;
-  background: radial-gradient(ellipse, rgba(110, 37, 133, 0.28) 0%, transparent 70%);
-  pointer-events: none;
+  z-index: 0;
 }
 
 .logo-card {
